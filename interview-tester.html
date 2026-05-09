@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧪 Tester Interview Guide — Câu hỏi phỏng vấn QA/Tester</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080810;--s1:#0e0e1c;--s2:#131326;--s3:#18182e;--s4:#1e1e38;
+  --border:#222240;--border2:#2c2c50;--text:#e6e6f2;--muted:#666698;--faint:#363660;
+  --acc:#ffd060;--acc-d:#c89820;--acc-dim:rgba(255,208,96,.11);--acc-glow:rgba(255,208,96,.24);
+  --green:#40d88e;--green-dim:rgba(64,216,142,.10);
+  --blue:#5ba8ff;--blue-dim:rgba(91,168,255,.10);
+  --purple:#a07af4;--purple-dim:rgba(160,122,244,.10);
+  --yellow:#ffd060;--yellow-dim:rgba(255,208,96,.10);
+  --teal:#30d8c0;--teal-dim:rgba(48,216,192,.10);
+  --orange:#ff8c50;--orange-dim:rgba(255,140,80,.10);
+  --pink:#ff6584;--pink-dim:rgba(255,101,132,.11);--pink-glow:rgba(255,101,132,.22);
+  --sky:#38bdf8;--sky-dim:rgba(56,189,248,.10);
+  /* Brand: test green */
+  --oc:#00c896;--oc-dim:rgba(0,200,150,.13);--oc-glow:rgba(0,200,150,.30);
+  --oc2:#40d88e;--oc2-dim:rgba(64,216,142,.12);
+  /* sections */
+  --ins:#5ba8ff;--ins-dim:rgba(91,168,255,.12);--ins-glow:rgba(91,168,255,.28);
+  --ch:#40d88e;--ch-dim:rgba(64,216,142,.12);--ch-glow:rgba(64,216,142,.28);
+  --sk:#a07af4;--sk-dim:rgba(160,122,244,.12);--sk-glow:rgba(160,122,244,.28);
+  --au:#ffd060;--au-dim:rgba(255,208,96,.12);--au-glow:rgba(255,208,96,.28);
+  --re:#ff6584;--re-dim:rgba(255,101,132,.12);--re-glow:rgba(255,101,132,.28);
+  --code-bg:#05050e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:268px;height:100vh;background:var(--s1);border-right:1px solid var(--border);overflow-y:auto;z-index:400;display:flex;flex-direction:column}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
+.sb-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.logo-icon{width:44px;height:44px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,var(--oc),var(--oc2));display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 26px var(--oc-glow)}
+.logo-text h2{font-size:15px;font-weight:800;letter-spacing:-.4px}
+.logo-text p{font-size:10.5px;color:var(--muted);margin-top:2px}
+.prog-wrap{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--oc),var(--ins),var(--ch),var(--sk),var(--au));width:0%;transition:width .4s;border-radius:2px}
+.nav-section{padding:8px 0 4px}
+.nav-sect-label{padding:8px 18px 3px;font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--faint)}
+.nav-group-hdr{display:flex;align-items:center;gap:7px;margin:6px 12px 3px;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.ngh-oc{background:var(--oc-dim);color:var(--oc)}
+.ngh-ins{background:var(--ins-dim);color:var(--ins)}
+.ngh-ch{background:var(--ch-dim);color:var(--ch)}
+.ngh-sk{background:var(--sk-dim);color:var(--sk)}
+.ngh-au{background:var(--au-dim);color:var(--au)}
+.ngh-re{background:var(--re-dim);color:var(--re)}
+.ngh-other{background:rgba(255,255,255,.05);color:var(--muted)}
+.nav-link{display:flex;align-items:center;gap:9px;padding:6px 18px;color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;border-left:2px solid transparent;transition:all .14s}
+.nav-link:hover,.nav-link.active{color:var(--text);background:rgba(255,208,96,.07);border-left-color:var(--acc)}
+.nav-link .ico{font-size:13px;flex-shrink:0;width:16px;text-align:center}
+.nav-badge{margin-left:auto;font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;background:var(--acc-dim);color:var(--acc)}
+
+/* MAIN */
+.main{margin-left:268px;min-height:100vh}
+.hero{padding:80px 64px 64px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+  background:radial-gradient(ellipse 65% 55% at 75% 22%,rgba(0,200,150,.12) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 55% at 10% 82%,rgba(91,168,255,.07) 0%,transparent 55%),
+             radial-gradient(ellipse 40% 50% at 50% 50%,rgba(160,122,244,.04) 0%,transparent 60%),var(--bg)}
+.hero-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.028) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+.hero-glow{position:absolute;right:-90px;top:-90px;width:520px;height:520px;background:radial-gradient(circle,rgba(0,200,150,.10) 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--oc-dim);border:1px solid rgba(0,200,150,.38);color:var(--oc);padding:5px 16px;border-radius:100px;font-size:11.5px;font-weight:700;margin-bottom:26px;letter-spacing:.3px}
+.hero-eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--oc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:52px;font-weight:900;letter-spacing:-2.5px;line-height:1.04;margin-bottom:18px}
+.h-oc{color:var(--oc)}.h-ins{color:var(--ins)}.h-ch{color:var(--ch)}.h-sk{color:var(--sk)}.h-au{color:var(--au)}.h-acc{color:var(--acc)}.h-re{color:var(--re)}
+.h-grad{background:linear-gradient(135deg,var(--oc) 0%,var(--oc2) 50%,var(--au) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:16px;color:var(--muted);max-width:580px;line-height:1.72;margin-bottom:30px}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.chip-oc{background:var(--oc-dim);color:var(--oc)}.chip-ins{background:var(--ins-dim);color:var(--ins)}
+.chip-ch{background:var(--ch-dim);color:var(--ch)}.chip-sk{background:var(--sk-dim);color:var(--sk)}
+.chip-au{background:var(--au-dim);color:var(--au)}.chip-t{background:var(--teal-dim);color:var(--teal)}
+.chip-p{background:var(--pink-dim);color:var(--pink)}.chip-s{background:var(--sky-dim);color:var(--sky)}
+.chip-re{background:var(--re-dim);color:var(--re)}
+
+/* CAT BANNERS */
+.cat-banner{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:14px;margin-bottom:44px;position:relative;overflow:hidden}
+.cat-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.cb-oc{background:var(--oc-dim);border:1px solid rgba(0,200,150,.30)}.cb-oc::before{background:linear-gradient(90deg,var(--oc),var(--oc2))}
+.cb-ins{background:var(--ins-dim);border:1px solid rgba(91,168,255,.30)}.cb-ins::before{background:linear-gradient(90deg,var(--ins),var(--sky))}
+.cb-ch{background:var(--ch-dim);border:1px solid rgba(64,216,142,.30)}.cb-ch::before{background:linear-gradient(90deg,var(--ch),var(--teal))}
+.cb-sk{background:var(--sk-dim);border:1px solid rgba(160,122,244,.30)}.cb-sk::before{background:linear-gradient(90deg,var(--sk),var(--pink))}
+.cb-au{background:var(--au-dim);border:1px solid rgba(255,208,96,.30)}.cb-au::before{background:linear-gradient(90deg,var(--au),var(--orange))}
+.cb-re{background:var(--re-dim);border:1px solid rgba(255,101,132,.30)}.cb-re::before{background:linear-gradient(90deg,var(--re),var(--orange))}
+.cb-icon{font-size:38px;flex-shrink:0}
+.cb-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;display:inline-block;margin-bottom:5px}
+.cb-oc .cb-badge{background:var(--oc-dim);color:var(--oc)}
+.cb-ins .cb-badge{background:var(--ins-dim);color:var(--ins)}
+.cb-ch .cb-badge{background:var(--ch-dim);color:var(--ch)}
+.cb-sk .cb-badge{background:var(--sk-dim);color:var(--sk)}
+.cb-au .cb-badge{background:var(--au-dim);color:var(--au)}
+.cb-re .cb-badge{background:var(--re-dim);color:var(--re)}
+.cb-title{font-size:20px;font-weight:800;letter-spacing:-.5px}.cb-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* CONTENT */
+.content{padding:56px 64px;max-width:1020px}
+.section{margin-bottom:72px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;padding:3px 10px;border-radius:5px;margin-top:5px;flex-shrink:0;letter-spacing:.5px}
+.st-oc{color:var(--oc);background:var(--oc-dim);border:1px solid var(--oc-glow)}
+.st-ins{color:var(--ins);background:var(--ins-dim);border:1px solid var(--ins-glow)}
+.st-ch{color:var(--ch);background:var(--ch-dim);border:1px solid var(--ch-glow)}
+.st-sk{color:var(--sk);background:var(--sk-dim);border:1px solid var(--sk-glow)}
+.st-au{color:var(--au);background:var(--au-dim);border:1px solid var(--au-glow)}
+.st-re{color:var(--re);background:var(--re-dim);border:1px solid var(--re-glow)}
+.st-y{color:var(--yellow);background:var(--yellow-dim);border:1px solid rgba(255,208,96,.24)}
+.sec-title{font-size:23px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px}
+.sec-sub{font-size:13px;color:var(--muted)}
+.sub{margin-bottom:38px}
+.sub-title{font-size:14.5px;font-weight:700;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.sub-title::before{content:'';display:inline-block;width:14px;height:3px;background:var(--acc);border-radius:2px;flex-shrink:0}
+.sub p,.sub ul,.sub ol{color:var(--muted);font-size:13.5px;margin-bottom:11px;line-height:1.75}
+.sub ul,.sub ol{padding-left:22px}.sub li{margin-bottom:5px}.sub strong{color:var(--text)}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:11px;padding:16px;transition:all .2s;cursor:default}
+.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.38)}
+.card-icon{font-size:24px;margin-bottom:8px}.card-title{font-size:13px;font-weight:700;margin-bottom:4px}.card-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* Q&A BLOCKS */
+.qa-block{background:var(--s1);border:1px solid var(--border);border-radius:12px;margin:12px 0;overflow:hidden;transition:all .2s}
+.qa-block:hover{border-color:var(--border2)}
+.qa-q{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;cursor:pointer;transition:background .15s}
+.qa-q:hover{background:rgba(255,255,255,.02)}
+.qa-q-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;flex-shrink:0;margin-top:2px}
+.qa-q-text{font-size:13.5px;font-weight:700;flex:1;line-height:1.5}
+.qa-q-arr{margin-left:auto;color:var(--muted);font-size:12px;flex-shrink:0;transition:transform .2s;margin-top:2px}
+.qa-block.open .qa-q-arr{transform:rotate(180deg)}
+.qa-a{display:none;padding:0 18px 16px 18px;border-top:1px solid var(--border)}
+.qa-block.open .qa-a{display:block}
+.qa-a-inner{padding-top:14px;font-size:13px;color:var(--muted);line-height:1.72}
+.qa-a-inner strong{color:var(--text)}
+.qa-a-inner ul{padding-left:20px;margin:8px 0}
+.qa-a-inner li{margin-bottom:5px}
+.qa-a-inner .ans-label{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+
+/* num colors */
+.qn-oc{background:var(--oc-dim);color:var(--oc)}
+.qn-ins{background:var(--ins-dim);color:var(--ins)}
+.qn-ch{background:var(--ch-dim);color:var(--ch)}
+.qn-sk{background:var(--sk-dim);color:var(--sk)}
+.qn-au{background:var(--au-dim);color:var(--au)}
+.qn-re{background:var(--re-dim);color:var(--re)}
+
+/* INFO BOXES */
+.info{display:flex;gap:12px;padding:14px 16px;border-radius:9px;margin:13px 0;font-size:13px;line-height:1.6}
+.info-ico{font-size:16px;flex-shrink:0;margin-top:1px}
+.i-ok{background:var(--green-dim);border:1px solid rgba(64,216,142,.2);color:#30a870}
+.i-warn{background:var(--yellow-dim);border:1px solid rgba(255,208,96,.2);color:#b09030}
+.i-tip{background:var(--blue-dim);border:1px solid rgba(91,168,255,.2);color:#3878d0}
+.i-note{background:var(--purple-dim);border:1px solid rgba(160,122,244,.2);color:#8060d0}
+.i-err{background:var(--pink-dim);border:1px solid rgba(255,101,132,.2);color:#cc3355}
+
+/* RW BOX */
+.rw-box{background:var(--s1);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;margin:14px 0;position:relative;overflow:hidden}
+.rw-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.rw-oc::before{background:var(--oc)}.rw-ins::before{background:var(--ins)}
+.rw-ch::before{background:var(--ch)}.rw-sk::before{background:var(--sk)}
+.rw-au::before{background:var(--au)}.rw-re::before{background:var(--re)}
+.rw-y::before{background:var(--yellow)}
+.rw-label{font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.rw-oc .rw-label{color:var(--oc)}.rw-ins .rw-label{color:var(--ins)}
+.rw-ch .rw-label{color:var(--ch)}.rw-sk .rw-label{color:var(--sk)}
+.rw-au .rw-label{color:var(--au)}.rw-re .rw-label{color:var(--re)}.rw-y .rw-label{color:var(--yellow)}
+.rw-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.rw-body{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:13px 0;border-radius:11px;overflow:hidden}
+.tbl th{background:var(--s3);padding:10px 14px;text-align:left;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);border-bottom:1px solid var(--border2)}
+.tbl td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--muted);vertical-align:top}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.tbl code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--code-bg);padding:2px 7px;border-radius:4px;color:var(--teal)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;margin:14px 0}
+.step{display:flex;gap:16px}
+.step-L{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.step-num{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--acc);background:var(--acc-dim);border:2px solid var(--acc-glow)}
+.step-line{width:2px;flex:1;background:var(--border);margin:5px 0;min-height:14px}
+.step-B{padding:3px 0 26px}.step-B h4{font-size:14px;font-weight:700;margin-bottom:5px}
+.step-B p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* CHEAT SHEET */
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.cheat-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:15px}
+.cheat-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px}
+.h4-oc{color:var(--oc)}.h4-ins{color:var(--ins)}.h4-ch{color:var(--ch)}.h4-sk{color:var(--sk)}.h4-au{color:var(--au)}.h4-re{color:var(--re)}
+.cheat-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px}
+.cheat-row:last-child{border-bottom:none}.ck{color:var(--muted)}.cv{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--teal)}
+
+/* DIFF / COMPARE */
+.diff{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:12px 0}
+.diff-row{display:flex;gap:0;padding:6px 14px;line-height:1.6}
+.diff-row.add{background:rgba(64,216,142,.07);color:var(--ch)}.diff-row.rem{background:rgba(255,101,132,.07);color:var(--re)}
+.diff-row.neu{color:var(--muted)}
+.diff-sign{width:16px;flex-shrink:0;font-weight:700}
+
+p code,li code,td code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(255,208,96,.1);color:var(--yellow);padding:2px 6px;border-radius:4px}
+hr.dv{border:none;border-top:1px solid var(--border);margin:58px 0}
+.footer{border-top:1px solid var(--border);padding:28px 64px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+
+/* LEVEL BADGE */
+.lvl{font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:100px;letter-spacing:.5px;text-transform:uppercase}
+.lvl-jun{background:var(--ch-dim);color:var(--ch)}.lvl-mid{background:var(--au-dim);color:var(--au)}.lvl-sen{background:var(--re-dim);color:var(--re)}
+
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.hero,.content,.footer{padding-left:22px;padding-right:22px}.hero h1{font-size:32px}.grid-2,.grid-3,.grid-4,.cheat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-brand">
+      <div class="logo-icon">🧪</div>
+      <div class="logo-text">
+        <h2>Tester Interview</h2>
+        <p>Bộ câu hỏi QA toàn diện</p>
+      </div>
+    </div>
+    <div class="prog-wrap"><div class="prog-bar" id="pbar"></div></div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sect-label">Tổng quan</div>
+    <a class="nav-link active" href="#s0"><span class="ico">🗺️</span> Roadmap phỏng vấn <span class="nav-badge">START</span></a>
+    <a class="nav-link" href="#s1"><span class="ico">🧱</span> Kiến thức nền tảng</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-sect-label">Chủ đề chính</div>
+    <div class="nav-group-hdr ngh-ins">⚙️ Quy trình & Lý thuyết</div>
+    <a class="nav-link" href="#s2"><span class="ico">📋</span> SDLC & STLC</a>
+    <a class="nav-link" href="#s3"><span class="ico">🐛</span> Bug & Bug Report</a>
+    <a class="nav-link" href="#s4"><span class="ico">📝</span> Test Case & Kỹ thuật</a>
+
+    <div class="nav-group-hdr ngh-ch">🤖 Test Types</div>
+    <a class="nav-link" href="#s5"><span class="ico">🔍</span> Manual Testing</a>
+    <a class="nav-link" href="#s6"><span class="ico">⚡</span> Automation Testing</a>
+    <a class="nav-link" href="#s7"><span class="ico">🌐</span> API Testing</a>
+
+    <div class="nav-group-hdr ngh-sk">🚀 Nâng cao</div>
+    <a class="nav-link" href="#s8"><span class="ico">📊</span> Performance Testing</a>
+    <a class="nav-link" href="#s9"><span class="ico">🔒</span> Security Testing</a>
+    <a class="nav-link" href="#s10"><span class="ico">📱</span> Mobile Testing</a>
+
+    <div class="nav-group-hdr ngh-au">💬 Behavioral</div>
+    <a class="nav-link" href="#s11"><span class="ico">🧠</span> Câu hỏi Agile & Soft</a>
+    <a class="nav-link" href="#s12"><span class="ico">🎯</span> Cheat Sheet & Tips</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow"><span class="pulse"></span> Cập nhật 2026 · 80+ câu hỏi</div>
+  <h1><span class="h-grad">Tester Interview</span><br><span style="font-size:.55em;color:var(--muted);letter-spacing:-.5px">Bộ câu hỏi phỏng vấn</span><br><span class="h-ch" style="font-size:.55em">QA · Manual · Automation</span></h1>
+  <p class="hero-desc">Tổng hợp toàn diện câu hỏi phỏng vấn cho Tester — từ Junior đến Senior. Mỗi câu có gợi ý trả lời chi tiết, ví dụ thực tế và tips để gây ấn tượng với Interviewer.</p>
+  <div class="hero-chips">
+    <span class="chip chip-oc">🧪 Manual Testing</span>
+    <span class="chip chip-ins">⚡ Automation</span>
+    <span class="chip chip-ch">🌐 API Testing</span>
+    <span class="chip chip-sk">📊 Performance</span>
+    <span class="chip chip-au">🔒 Security</span>
+    <span class="chip chip-p">📱 Mobile</span>
+    <span class="chip chip-t">🤝 Agile / Scrum</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ════ S0 — ROADMAP ════ -->
+<div class="section" id="s0">
+  <div class="sec-head">
+    <span class="sec-tag st-oc">OVERVIEW</span>
+    <div><h2 class="sec-title">Roadmap phỏng vấn Tester</h2>
+    <p class="sec-sub">Bức tranh toàn cảnh — biết mình ở đâu, cần chuẩn bị gì</p></div>
+  </div>
+  <div class="sub">
+    <div class="sub-title">Phỏng vấn Tester thường gồm những gì?</div>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">📋</div><div class="card-title" style="color:var(--ins)">Lý thuyết & Quy trình</div><div class="card-desc">SDLC, STLC, test types, test levels, test techniques — nền tảng bắt buộc mọi cấp độ.</div></div>
+      <div class="card"><div class="card-icon">🐛</div><div class="card-title" style="color:var(--ch)">Bug & Test Case</div><div class="card-desc">Cách viết bug report chuẩn, phân tích test case, boundary value, equivalence partitioning.</div></div>
+      <div class="card"><div class="card-icon">🤖</div><div class="card-title" style="color:var(--sk)">Automation & Tools</div><div class="card-desc">Selenium, Playwright, Postman, k6, JMeter — câu hỏi thực chiến về tool và framework.</div></div>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-title">Câu hỏi theo cấp độ</div>
+    <table class="tbl">
+      <thead><tr><th>Cấp độ</th><th>Trọng tâm</th><th>Thường gặp</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lvl lvl-jun">Junior</span></td><td>SDLC, STLC, test types, viết test case cơ bản, bug report</td><td>0–2 năm kinh nghiệm</td></tr>
+        <tr><td><span class="lvl lvl-mid">Middle</span></td><td>Automation cơ bản, API testing, Agile/Scrum, test planning</td><td>2–4 năm kinh nghiệm</td></tr>
+        <tr><td><span class="lvl lvl-sen">Senior</span></td><td>Test strategy, performance/security testing, CI/CD, leadership</td><td>4+ năm kinh nghiệm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info i-tip">
+    <span class="info-ico">💡</span>
+    <div><strong style="color:var(--text)">Mẹo quan trọng:</strong> Luôn trả lời theo công thức <strong>STAR</strong> (Situation → Task → Action → Result) với câu hỏi behavioral. Với câu lý thuyết, thêm ví dụ thực tế từ dự án của bạn để tăng điểm ấn tượng.</div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S1 — NỀN TẢNG ════ -->
+<div class="section" id="s1">
+  <div class="sec-head">
+    <span class="sec-tag st-oc">NỀN TẢNG</span>
+    <div><h2 class="sec-title">Kiến thức nền tảng cần nắm</h2>
+    <p class="sec-sub">Trước khi bắt đầu ôn — đảm bảo bạn rõ những khái niệm này</p></div>
+  </div>
+  <div class="sub">
+    <div class="sub-title">Các khái niệm cốt lõi</div>
+    <div class="grid-4">
+      <div class="card"><div class="card-icon">🔬</div><div class="card-title" style="color:var(--oc)">Testing là gì?</div><div class="card-desc">Quá trình đánh giá phần mềm để tìm lỗi và đảm bảo chất lượng đáp ứng yêu cầu.</div></div>
+      <div class="card"><div class="card-icon">🎯</div><div class="card-title" style="color:var(--ins)">QA vs QC</div><div class="card-desc">QA: phòng ngừa lỗi (process). QC: tìm lỗi trong sản phẩm (product). Tester làm cả hai.</div></div>
+      <div class="card"><div class="card-icon">📦</div><div class="card-title" style="color:var(--ch)">Black/White/Gray Box</div><div class="card-desc">3 góc nhìn test: không biết code, biết hoàn toàn code, biết một phần.</div></div>
+      <div class="card"><div class="card-icon">🏗️</div><div class="card-title" style="color:var(--sk)">Test Levels</div><div class="card-desc">Unit → Integration → System → Acceptance. Mỗi cấp độ có mục tiêu khác nhau.</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S2 — SDLC / STLC ════ -->
+<div class="cat-banner cb-ins">
+  <div class="cb-icon">⚙️</div>
+  <div>
+    <div class="cb-badge">PHẦN 1</div>
+    <div class="cb-title">Quy trình & Lý thuyết Testing</div>
+    <div class="cb-sub">SDLC · STLC · Test Levels · Test Types · Agile Testing</div>
+  </div>
+</div>
+
+<div class="section" id="s2">
+  <div class="sec-head">
+    <span class="sec-tag st-ins">SDLC & STLC</span>
+    <div><h2 class="sec-title">SDLC & STLC — Quy trình phát triển & kiểm thử</h2>
+    <p class="sec-sub">Nhóm câu hỏi hay gặp nhất ở mọi vòng phỏng vấn</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi về SDLC & STLC</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ins">Q1</span>
+        <span class="qa-q-text">SDLC là gì? Tester tham gia vào giai đoạn nào?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ins)">💬 Gợi ý trả lời</div>
+          <p><strong>SDLC (Software Development Life Cycle)</strong> là vòng đời phát triển phần mềm, gồm các giai đoạn:</p>
+          <ul>
+            <li><strong>Requirements</strong> — Thu thập yêu cầu</li>
+            <li><strong>Design</strong> — Thiết kế hệ thống</li>
+            <li><strong>Development</strong> — Viết code</li>
+            <li><strong>Testing</strong> — Kiểm thử</li>
+            <li><strong>Deployment</strong> — Triển khai</li>
+            <li><strong>Maintenance</strong> — Bảo trì</li>
+          </ul>
+          <p style="margin-top:10px">Tester <strong>không chỉ tham gia ở giai đoạn Testing</strong>. Để hiệu quả, tester cần tham gia từ <strong>giai đoạn Requirements</strong> để review yêu cầu, phát hiện mâu thuẫn sớm (shift-left testing), và chuẩn bị test plan, test case.</p>
+          <div class="info i-ok" style="margin-top:10px">
+            <span class="info-ico">⭐</span>
+            <div><strong>Điểm cộng:</strong> Đề cập "shift-left testing" và tầm quan trọng của việc tham gia sớm để giảm chi phí fix bug.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ins">Q2</span>
+        <span class="qa-q-text">STLC là gì? Liệt kê các giai đoạn của STLC.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ins)">💬 Gợi ý trả lời</div>
+          <p><strong>STLC (Software Testing Life Cycle)</strong> là quy trình kiểm thử có hệ thống, gồm:</p>
+          <div class="steps">
+            <div class="step"><div class="step-L"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-B"><h4>Requirement Analysis</h4><p>Đọc, phân tích yêu cầu. Xác định điều kiện có thể test được (testable requirements).</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-B"><h4>Test Planning</h4><p>Lập kế hoạch: phạm vi, nguồn lực, timeline, risk, test strategy.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-B"><h4>Test Case Development</h4><p>Viết test case, test script, chuẩn bị test data.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-B"><h4>Test Environment Setup</h4><p>Cài đặt môi trường test, cấu hình dữ liệu ban đầu.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">5</div><div class="step-line"></div></div><div class="step-B"><h4>Test Execution</h4><p>Chạy test case, ghi kết quả, log bug.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">6</div><div class="step-line"></div></div><div class="step-B"><h4>Test Closure</h4><p>Đánh giá kết quả, viết test summary report, lưu lesson learned.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ins">Q3</span>
+        <span class="qa-q-text">Sự khác biệt giữa Verification và Validation là gì?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ins)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th></th><th>Verification</th><th>Validation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Câu hỏi</strong></td><td>"Are we building the product right?"</td><td>"Are we building the right product?"</td></tr>
+              <tr><td><strong>Mục đích</strong></td><td>Kiểm tra quy trình & tài liệu</td><td>Kiểm tra sản phẩm cuối</td></tr>
+              <tr><td><strong>Ví dụ</strong></td><td>Review test plan, review code</td><td>UAT, System test</td></tr>
+              <tr><td><strong>Thực hiện</strong></td><td>Static testing (không chạy code)</td><td>Dynamic testing (chạy code)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ins">Q4</span>
+        <span class="qa-q-text">Test Pyramid là gì? Tại sao nó quan trọng trong automation?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ins)">💬 Gợi ý trả lời</div>
+          <p>Test Pyramid (Mike Cohn) là mô hình phân tầng automation test:</p>
+          <div class="rw-box rw-ch">
+            <div class="rw-label">🔺 Tầng trên — Ít nhất</div>
+            <div class="rw-title">E2E / UI Tests (~10%)</div>
+            <div class="rw-body">Chậm, tốn kém, dễ vỡ. Chỉ cover luồng quan trọng nhất.</div>
+          </div>
+          <div class="rw-box rw-ins">
+            <div class="rw-label">🔷 Tầng giữa</div>
+            <div class="rw-title">Integration / API Tests (~20%)</div>
+            <div class="rw-body">Test tích hợp giữa các component, service. Nhanh hơn UI, ổn định hơn.</div>
+          </div>
+          <div class="rw-box rw-oc">
+            <div class="rw-label">🔶 Tầng đáy — Nhiều nhất</div>
+            <div class="rw-title">Unit Tests (~70%)</div>
+            <div class="rw-body">Nhanh, ổn định, rẻ. Nền tảng của toàn bộ test suite.</div>
+          </div>
+          <p><strong>Tại sao quan trọng?</strong> Giúp đội cân bằng giữa tốc độ, chi phí và độ tin cậy của automated test suite.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S3 — BUG ════ -->
+<div class="section" id="s3">
+  <div class="sec-head">
+    <span class="sec-tag st-ch">BUG & DEFECT</span>
+    <div><h2 class="sec-title">Bug & Bug Report</h2>
+    <p class="sec-sub">Cách phân loại, ưu tiên và viết bug report chuẩn chuyên nghiệp</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi về Bug</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q5</span>
+        <span class="qa-q-text">Bug Report tốt cần có những thành phần gì?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p>Một bug report chuẩn cần có đủ các trường sau:</p>
+          <div class="cheat-grid">
+            <div class="cheat-card">
+              <h4 class="h4-ch">📋 Thông tin cơ bản</h4>
+              <div class="cheat-row"><span class="ck">Bug ID</span><span class="cv">Auto-generated</span></div>
+              <div class="cheat-row"><span class="ck">Title</span><span class="cv">Ngắn gọn, đủ ý</span></div>
+              <div class="cheat-row"><span class="ck">Module / Feature</span><span class="cv">Phạm vi xảy ra</span></div>
+              <div class="cheat-row"><span class="ck">Environment</span><span class="cv">OS, Browser, Version</span></div>
+              <div class="cheat-row"><span class="ck">Build Version</span><span class="cv">Version phần mềm</span></div>
+            </div>
+            <div class="cheat-card">
+              <h4 class="h4-ins">🔍 Chi tiết lỗi</h4>
+              <div class="cheat-row"><span class="ck">Steps to Reproduce</span><span class="cv">Bước tái tạo lỗi</span></div>
+              <div class="cheat-row"><span class="ck">Expected Result</span><span class="cv">Kết quả mong đợi</span></div>
+              <div class="cheat-row"><span class="ck">Actual Result</span><span class="cv">Kết quả thực tế</span></div>
+              <div class="cheat-row"><span class="ck">Severity</span><span class="cv">Critical/Major/Minor</span></div>
+              <div class="cheat-row"><span class="ck">Priority</span><span class="cv">High/Medium/Low</span></div>
+            </div>
+          </div>
+          <div class="info i-tip"><span class="info-ico">💡</span><div>Luôn đính kèm <strong>screenshot, video, hoặc log</strong>. Steps to Reproduce phải đủ chi tiết để người khác tái tạo được mà không cần hỏi thêm.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q6</span>
+        <span class="qa-q-text">Phân biệt Severity và Priority. Cho ví dụ bug có Severity cao nhưng Priority thấp.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th></th><th>Severity</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Là gì?</strong></td><td>Mức độ ảnh hưởng kỹ thuật của bug</td><td>Mức độ cần fix sớm theo nghiệp vụ</td></tr>
+              <tr><td><strong>Ai xác định?</strong></td><td>Tester / QA Engineer</td><td>Product Manager / Business</td></tr>
+              <tr><td><strong>Ví dụ</strong></td><td>Critical, Major, Minor, Trivial</td><td>P1, P2, P3, P4</td></tr>
+            </tbody>
+          </table>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="rw-box rw-re">
+              <div class="rw-label">🔴 High Severity, Low Priority</div>
+              <div class="rw-title">Logo công ty hiển thị sai ở trang About</div>
+              <div class="rw-body">Kỹ thuật nghiêm trọng (hình ảnh thương hiệu) nhưng business cho phép fix sau vì trang About ít người xem.</div>
+            </div>
+            <div class="rw-box rw-au">
+              <div class="rw-label">🟡 Low Severity, High Priority</div>
+              <div class="rw-title">Lỗi chính tả trong email marketing</div>
+              <div class="rw-body">Không ảnh hưởng chức năng nhưng cần fix ngay trước khi campaign chạy.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q7</span>
+        <span class="qa-q-text">Vòng đời của một bug (Bug Life Cycle) là gì?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p>Bug Life Cycle mô tả trạng thái của bug từ khi tìm ra đến khi đóng:</p>
+          <div class="diff">
+            <div class="diff-row neu"><span class="diff-sign">→</span> <strong>New</strong> — Tester tìm ra và log bug</div>
+            <div class="diff-row neu"><span class="diff-sign">→</span> <strong>Assigned</strong> — Lead/PM assign cho Developer</div>
+            <div class="diff-row neu"><span class="diff-sign">→</span> <strong>Open</strong> — Dev đang fix</div>
+            <div class="diff-row add"><span class="diff-sign">→</span> <strong>Fixed</strong> — Dev đã fix, chờ retest</div>
+            <div class="diff-row add"><span class="diff-sign">→</span> <strong>Retest</strong> — Tester verify lại</div>
+            <div class="diff-row add"><span class="diff-sign">✓</span> <strong>Closed</strong> — Fix thành công, đóng bug</div>
+            <div class="diff-row rem"><span class="diff-sign">↺</span> <strong>Reopened</strong> — Bug vẫn còn, mở lại</div>
+            <div class="diff-row rem"><span class="diff-sign">✗</span> <strong>Rejected / Deferred</strong> — Không phải bug / để sau</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S4 — TEST CASE ════ -->
+<div class="section" id="s4">
+  <div class="sec-head">
+    <span class="sec-tag st-ch">TEST CASE</span>
+    <div><h2 class="sec-title">Test Case & Kỹ thuật thiết kế</h2>
+    <p class="sec-sub">Equivalence Partitioning · Boundary Value · Decision Table · State Transition</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi về Test Case</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q8</span>
+        <span class="qa-q-text">Equivalence Partitioning là gì? Áp dụng cho trường nhập tuổi từ 18–60.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p><strong>Equivalence Partitioning (EP)</strong> là kỹ thuật chia input thành các nhóm (partition) mà mọi giá trị trong nhóm có cùng hành vi. Chỉ cần test 1 giá trị đại diện mỗi nhóm.</p>
+          <p style="margin-top:10px">Ví dụ với trường tuổi (18–60):</p>
+          <table class="tbl">
+            <thead><tr><th>Partition</th><th>Khoảng</th><th>Giá trị test</th><th>Kết quả mong đợi</th></tr></thead>
+            <tbody>
+              <tr><td>Invalid (thấp)</td><td>&lt; 18</td><td>15</td><td>Báo lỗi</td></tr>
+              <tr><td><strong style="color:var(--ch)">Valid</strong></td><td>18 – 60</td><td>35</td><td>Chấp nhận</td></tr>
+              <tr><td>Invalid (cao)</td><td>&gt; 60</td><td>65</td><td>Báo lỗi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q9</span>
+        <span class="qa-q-text">Boundary Value Analysis là gì? Áp dụng cho trường nhập tuổi từ 18–60.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p><strong>Boundary Value Analysis (BVA)</strong> tập trung vào các giá trị biên vì lỗi thường xảy ra ở đây. Test giá trị ngay trước, tại, và sau biên.</p>
+          <table class="tbl">
+            <thead><tr><th>Giá trị</th><th>Loại</th><th>Kết quả mong đợi</th></tr></thead>
+            <tbody>
+              <tr><td><code>17</code></td><td>Dưới biên dưới</td><td>Lỗi</td></tr>
+              <tr><td><code>18</code></td><td>Biên dưới</td><td>Hợp lệ ✅</td></tr>
+              <tr><td><code>19</code></td><td>Trên biên dưới</td><td>Hợp lệ ✅</td></tr>
+              <tr><td><code>59</code></td><td>Dưới biên trên</td><td>Hợp lệ ✅</td></tr>
+              <tr><td><code>60</code></td><td>Biên trên</td><td>Hợp lệ ✅</td></tr>
+              <tr><td><code>61</code></td><td>Trên biên trên</td><td>Lỗi</td></tr>
+            </tbody>
+          </table>
+          <div class="info i-tip"><span class="info-ico">💡</span><div>EP + BVA thường dùng kết hợp. BVA reduce số test case nhưng vẫn cover được vùng dễ lỗi nhất.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q10</span>
+        <span class="qa-q-text">Khi nào dùng Decision Table Testing?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p>Dùng <strong>Decision Table</strong> khi chức năng có nhiều điều kiện kết hợp với nhau ảnh hưởng đến kết quả. Ví dụ: form đăng ký với nhiều điều kiện validate.</p>
+          <table class="tbl">
+            <thead><tr><th>Username hợp lệ</th><th>Password hợp lệ</th><th>Email xác nhận</th><th>→ Kết quả</th></tr></thead>
+            <tbody>
+              <tr><td>✅</td><td>✅</td><td>✅</td><td><strong style="color:var(--ch)">Đăng ký thành công</strong></td></tr>
+              <tr><td>❌</td><td>✅</td><td>✅</td><td><strong style="color:var(--re)">Lỗi Username</strong></td></tr>
+              <tr><td>✅</td><td>❌</td><td>✅</td><td><strong style="color:var(--re)">Lỗi Password</strong></td></tr>
+              <tr><td>✅</td><td>✅</td><td>❌</td><td><strong style="color:var(--re)">Lỗi Email</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S5 — MANUAL ════ -->
+<div class="cat-banner cb-ch">
+  <div class="cb-icon">🔍</div>
+  <div>
+    <div class="cb-badge">PHẦN 2</div>
+    <div class="cb-title">Test Types — Manual, Automation, API</div>
+    <div class="cb-sub">Smoke · Regression · UAT · Selenium · Postman · REST API</div>
+  </div>
+</div>
+
+<div class="section" id="s5">
+  <div class="sec-head">
+    <span class="sec-tag st-ch">MANUAL TESTING</span>
+    <div><h2 class="sec-title">Manual Testing</h2>
+    <p class="sec-sub">Smoke, Sanity, Regression, UAT — phân biệt và khi nào dùng</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Các loại manual test phổ biến</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q11</span>
+        <span class="qa-q-text">Phân biệt Smoke Test, Sanity Test và Regression Test.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th>Loại</th><th>Mục đích</th><th>Khi nào chạy</th><th>Phạm vi</th></tr></thead>
+            <tbody>
+              <tr><td><strong style="color:var(--au)">Smoke Test</strong></td><td>Kiểm tra build có ổn định để test tiếp không</td><td>Nhận build mới</td><td>Rộng, nông (breadth)</td></tr>
+              <tr><td><strong style="color:var(--ins)">Sanity Test</strong></td><td>Xác nhận chức năng cụ thể sau bugfix hoạt động đúng</td><td>Sau khi fix bug</td><td>Hẹp, sâu (depth)</td></tr>
+              <tr><td><strong style="color:var(--ch)">Regression Test</strong></td><td>Đảm bảo thay đổi mới không làm hỏng tính năng cũ</td><td>Mỗi sprint/release</td><td>Toàn bộ ứng dụng</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q12</span>
+        <span class="qa-q-text">Exploratory Testing là gì? Ưu và nhược điểm?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p><strong>Exploratory Testing</strong> là cách test không có script định sẵn — tester tự do khám phá ứng dụng đồng thời học, thiết kế và thực thi test.</p>
+          <div class="grid-2">
+            <div class="rw-box rw-ch">
+              <div class="rw-label">✅ Ưu điểm</div>
+              <div class="rw-body"><ul style="padding-left:16px;margin:0"><li>Tìm bug không ngờ tới</li><li>Không cần chuẩn bị nhiều</li><li>Phù hợp khi document thiếu</li><li>Khai thác trực giác tester</li></ul></div>
+            </div>
+            <div class="rw-box rw-re">
+              <div class="rw-label">❌ Nhược điểm</div>
+              <div class="rw-body"><ul style="padding-left:16px;margin:0"><li>Khó track, reproduce</li><li>Phụ thuộc kinh nghiệm tester</li><li>Khó đo coverage</li><li>Không có script để reuse</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-ch">Q13</span>
+        <span class="qa-q-text">UAT (User Acceptance Testing) là gì và ai thực hiện?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--ch)">💬 Gợi ý trả lời</div>
+          <p><strong>UAT (User Acceptance Testing)</strong> là giai đoạn cuối trước khi release, nơi người dùng thực tế (hoặc đại diện business) xác nhận phần mềm đáp ứng yêu cầu nghiệp vụ.</p>
+          <ul>
+            <li><strong>Ai thực hiện:</strong> End-user, business analyst, product owner — không phải tester nội bộ</li>
+            <li><strong>Mục đích:</strong> Xác nhận "đúng sản phẩm", không phải "sản phẩm đúng"</li>
+            <li><strong>Loại UAT:</strong> Alpha testing (nội bộ), Beta testing (người dùng thật)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S6 — AUTOMATION ════ -->
+<div class="section" id="s6">
+  <div class="sec-head">
+    <span class="sec-tag st-sk">AUTOMATION</span>
+    <div><h2 class="sec-title">Automation Testing</h2>
+    <p class="sec-sub">Selenium · Playwright · Cypress · Page Object Model · CI/CD</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi Automation phổ biến</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q14</span>
+        <span class="qa-q-text">Khi nào nên automation, khi nào manual? Tiêu chí lựa chọn?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <div class="grid-2">
+            <div class="rw-box rw-sk">
+              <div class="rw-label">🤖 Nên Automation khi</div>
+              <div class="rw-body"><ul style="padding-left:16px;margin:0"><li>Test case lặp lại nhiều lần</li><li>Regression test suite</li><li>Data-driven test với nhiều dataset</li><li>Performance / load testing</li><li>Test cần chạy trong CI/CD pipeline</li></ul></div>
+            </div>
+            <div class="rw-box rw-ins">
+              <div class="rw-label">👤 Nên Manual khi</div>
+              <div class="rw-body"><ul style="padding-left:16px;margin:0"><li>Tính năng thay đổi thường xuyên</li><li>Exploratory testing</li><li>Usability / UX testing</li><li>One-time test</li><li>Test quá phức tạp để automate</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q15</span>
+        <span class="qa-q-text">Page Object Model (POM) là gì? Tại sao nên dùng?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <p><strong>Page Object Model (POM)</strong> là design pattern trong automation, mỗi page của ứng dụng được đại diện bởi một class riêng chứa locators và actions của page đó.</p>
+          <div class="rw-box rw-sk">
+            <div class="rw-label">📐 Cấu trúc POM</div>
+            <div class="rw-body">
+              <code>LoginPage.java</code> → chứa <code>usernameField</code>, <code>passwordField</code>, <code>clickLogin()</code><br>
+              <code>LoginTest.java</code> → gọi <code>new LoginPage().clickLogin()</code>
+            </div>
+          </div>
+          <p style="margin-top:10px"><strong>Lợi ích:</strong></p>
+          <ul>
+            <li>Giảm code trùng lặp — thay đổi UI chỉ sửa 1 chỗ</li>
+            <li>Dễ đọc, dễ maintain</li>
+            <li>Tách biệt logic test và logic page</li>
+            <li>Team có thể làm việc song song</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q16</span>
+        <span class="qa-q-text">Selenium vs Playwright vs Cypress — khác gì nhau?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th></th><th>Selenium</th><th>Playwright</th><th>Cypress</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ngôn ngữ</strong></td><td>Java, Python, C#, JS</td><td>JS/TS, Python, Java, C#</td><td>JavaScript/TypeScript</td></tr>
+              <tr><td><strong>Tốc độ</strong></td><td>Chậm hơn</td><td>Nhanh ✅</td><td>Nhanh ✅</td></tr>
+              <tr><td><strong>Browsers</strong></td><td>Tất cả</td><td>Chromium, Firefox, Safari</td><td>Chrome, Firefox, Edge</td></tr>
+              <tr><td><strong>Setup</strong></td><td>Phức tạp</td><td>Đơn giản ✅</td><td>Đơn giản ✅</td></tr>
+              <tr><td><strong>Ưu điểm</strong></td><td>Mature, cộng đồng lớn</td><td>Auto-wait, fast, modern</td><td>DX tốt, debug dễ</td></tr>
+              <tr><td><strong>Nhược điểm</strong></td><td>Setup nhiều, chậm</td><td>Ít plugin hơn Selenium</td><td>Không hỗ trợ đa tab tốt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q17</span>
+        <span class="qa-q-text">Locator strategies trong Selenium — loại nào tốt nhất, tại sao?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th>Locator</th><th>Ưu tiên</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>⭐⭐⭐ Tốt nhất</td><td>Duy nhất, nhanh, ổn định</td></tr>
+              <tr><td><code>name</code></td><td>⭐⭐⭐ Tốt</td><td>Ổn định nếu unique</td></tr>
+              <tr><td><code>CSS selector</code></td><td>⭐⭐⭐ Tốt</td><td>Nhanh hơn XPath, linh hoạt</td></tr>
+              <tr><td><code>XPath</code></td><td>⭐⭐ Trung bình</td><td>Chậm hơn CSS, dùng khi cần traverse</td></tr>
+              <tr><td><code>className</code></td><td>⭐ Tránh</td><td>Thường không unique</td></tr>
+              <tr><td><code>tagName</code></td><td>⭐ Tránh</td><td>Quá chung chung</td></tr>
+            </tbody>
+          </table>
+          <div class="info i-tip"><span class="info-ico">💡</span><div>Ưu tiên <strong>data-testid</strong> hoặc <strong>aria-label</strong> nếu team đồng ý thêm attribute dành riêng cho testing. Đây là best practice hiện đại.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S7 — API ════ -->
+<div class="section" id="s7">
+  <div class="sec-head">
+    <span class="sec-tag st-sk">API TESTING</span>
+    <div><h2 class="sec-title">API Testing</h2>
+    <p class="sec-sub">REST API · HTTP Methods · Postman · Status Codes · Authentication</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi API Testing</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q18</span>
+        <span class="qa-q-text">Cần test những gì khi nhận một API mới từ Backend?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <p>Checklist test API đầy đủ:</p>
+          <div class="grid-2">
+            <div class="cheat-card">
+              <h4 class="h4-ch">✅ Happy Path</h4>
+              <div class="cheat-row"><span class="ck">Valid request</span><span class="cv">200/201</span></div>
+              <div class="cheat-row"><span class="ck">Response schema</span><span class="cv">đúng format</span></div>
+              <div class="cheat-row"><span class="ck">Response data</span><span class="cv">đúng giá trị</span></div>
+              <div class="cheat-row"><span class="ck">Header đúng</span><span class="cv">Content-Type</span></div>
+            </div>
+            <div class="cheat-card">
+              <h4 class="h4-re">❌ Negative Cases</h4>
+              <div class="cheat-row"><span class="ck">Missing field</span><span class="cv">400 Bad Request</span></div>
+              <div class="cheat-row"><span class="ck">Invalid token</span><span class="cv">401 Unauthorized</span></div>
+              <div class="cheat-row"><span class="ck">Wrong permission</span><span class="cv">403 Forbidden</span></div>
+              <div class="cheat-row"><span class="ck">Not found</span><span class="cv">404 Not Found</span></div>
+            </div>
+          </div>
+          <div class="cheat-grid" style="margin-top:10px">
+            <div class="cheat-card">
+              <h4 class="h4-au">🔐 Security</h4>
+              <div class="cheat-row"><span class="ck">SQL Injection</span><span class="cv">Phải block</span></div>
+              <div class="cheat-row"><span class="ck">Auth bypass</span><span class="cv">Phải block</span></div>
+              <div class="cheat-row"><span class="ck">Rate limiting</span><span class="cv">429 Too Many</span></div>
+            </div>
+            <div class="cheat-card">
+              <h4 class="h4-sk">⚡ Performance</h4>
+              <div class="cheat-row"><span class="ck">Response time</span><span class="cv">&lt; 2s</span></div>
+              <div class="cheat-row"><span class="ck">Concurrent users</span><span class="cv">Load test</span></div>
+              <div class="cheat-row"><span class="ck">Pagination</span><span class="cv">Large dataset</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q19</span>
+        <span class="qa-q-text">HTTP status codes — liệt kê các nhóm và ví dụ quan trọng.</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th>Nhóm</th><th>Ý nghĩa</th><th>Code hay gặp</th></tr></thead>
+            <tbody>
+              <tr><td><strong style="color:var(--ch)">2xx</strong></td><td>Thành công</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+              <tr><td><strong style="color:var(--ins)">3xx</strong></td><td>Redirect</td><td>301 Moved, 302 Found, 304 Not Modified</td></tr>
+              <tr><td><strong style="color:var(--au)">4xx</strong></td><td>Lỗi client</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 422 Unprocessable, 429 Too Many Requests</td></tr>
+              <tr><td><strong style="color:var(--re)">5xx</strong></td><td>Lỗi server</td><td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q20</span>
+        <span class="qa-q-text">Sự khác biệt giữa GET, POST, PUT, PATCH và DELETE?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th>Method</th><th>Mục đích</th><th>Idempotent?</th><th>Body?</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td>Lấy dữ liệu</td><td>✅ Có</td><td>❌ Không</td></tr>
+              <tr><td><code>POST</code></td><td>Tạo mới tài nguyên</td><td>❌ Không</td><td>✅ Có</td></tr>
+              <tr><td><code>PUT</code></td><td>Cập nhật toàn bộ tài nguyên</td><td>✅ Có</td><td>✅ Có</td></tr>
+              <tr><td><code>PATCH</code></td><td>Cập nhật một phần tài nguyên</td><td>✅ Có</td><td>✅ Có</td></tr>
+              <tr><td><code>DELETE</code></td><td>Xóa tài nguyên</td><td>✅ Có</td><td>❌ Không</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S8 — PERFORMANCE ════ -->
+<div class="cat-banner cb-sk">
+  <div class="cb-icon">📊</div>
+  <div>
+    <div class="cb-badge">PHẦN 3</div>
+    <div class="cb-title">Nâng cao — Performance, Security, Mobile</div>
+    <div class="cb-sub">Load Test · Stress Test · OWASP · iOS/Android · Responsive</div>
+  </div>
+</div>
+
+<div class="section" id="s8">
+  <div class="sec-head">
+    <span class="sec-tag st-sk">PERFORMANCE</span>
+    <div><h2 class="sec-title">Performance Testing</h2>
+    <p class="sec-sub">Load Test · Stress Test · Spike Test · Soak Test · JMeter · k6</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Các loại Performance Test</div>
+    <div class="grid-2">
+      <div class="rw-box rw-sk">
+        <div class="rw-label">⚡ Load Testing</div>
+        <div class="rw-title">Test với lượng user dự kiến</div>
+        <div class="rw-body">Đảm bảo hệ thống hoạt động bình thường dưới tải bình thường. Ví dụ: 1000 users đồng thời.</div>
+      </div>
+      <div class="rw-box rw-re">
+        <div class="rw-label">💥 Stress Testing</div>
+        <div class="rw-title">Đẩy vượt giới hạn để tìm điểm vỡ</div>
+        <div class="rw-body">Tăng dần tải cho đến khi hệ thống fail. Tìm hiểu hệ thống fail như thế nào (graceful hay crash).</div>
+      </div>
+      <div class="rw-box rw-au">
+        <div class="rw-label">📈 Spike Testing</div>
+        <div class="rw-title">Tải tăng đột ngột trong thời gian ngắn</div>
+        <div class="rw-body">Mô phỏng tình huống flash sale, viral. Ví dụ: 10.000 users trong 5 phút.</div>
+      </div>
+      <div class="rw-box rw-ins">
+        <div class="rw-label">⏱️ Soak / Endurance Testing</div>
+        <div class="rw-title">Chạy dài để phát hiện memory leak</div>
+        <div class="rw-body">Test với tải vừa phải nhưng chạy rất lâu (8-24h). Phát hiện memory leak, resource exhaustion.</div>
+      </div>
+    </div>
+
+    <div class="qa-block" style="margin-top:20px">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-sk">Q21</span>
+        <span class="qa-q-text">Các chỉ số nào cần monitor trong Performance Test?</span>
+        <span class="lvl lvl-sen">Senior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--sk)">💬 Gợi ý trả lời</div>
+          <div class="cheat-grid">
+            <div class="cheat-card">
+              <h4 class="h4-sk">📊 Chỉ số ứng dụng</h4>
+              <div class="cheat-row"><span class="ck">Response Time</span><span class="cv">&lt; 2s (95th %ile)</span></div>
+              <div class="cheat-row"><span class="ck">Throughput (RPS)</span><span class="cv">Requests/giây</span></div>
+              <div class="cheat-row"><span class="ck">Error Rate</span><span class="cv">&lt; 1%</span></div>
+              <div class="cheat-row"><span class="ck">Latency (P95, P99)</span><span class="cv">Percentile</span></div>
+            </div>
+            <div class="cheat-card">
+              <h4 class="h4-ins">🖥️ Chỉ số server</h4>
+              <div class="cheat-row"><span class="ck">CPU Usage</span><span class="cv">&lt; 80%</span></div>
+              <div class="cheat-row"><span class="ck">Memory Usage</span><span class="cv">Không leak</span></div>
+              <div class="cheat-row"><span class="ck">Disk I/O</span><span class="cv">Không bottleneck</span></div>
+              <div class="cheat-row"><span class="ck">Network</span><span class="cv">Bandwidth OK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S9 — SECURITY ════ -->
+<div class="section" id="s9">
+  <div class="sec-head">
+    <span class="sec-tag st-re">SECURITY</span>
+    <div><h2 class="sec-title">Security Testing</h2>
+    <p class="sec-sub">OWASP Top 10 · SQL Injection · XSS · CSRF · Auth Testing</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi Security Testing</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-re">Q22</span>
+        <span class="qa-q-text">OWASP Top 10 là gì? Liệt kê một số lỗ hổng phổ biến nhất.</span>
+        <span class="lvl lvl-sen">Senior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--re)">💬 Gợi ý trả lời</div>
+          <p><strong>OWASP Top 10</strong> là danh sách 10 lỗ hổng bảo mật web nguy hiểm nhất do OWASP cập nhật định kỳ:</p>
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Lỗ hổng</th><th>Ví dụ test</th></tr></thead>
+            <tbody>
+              <tr><td>A01</td><td><strong>Broken Access Control</strong></td><td>Truy cập URL của user khác</td></tr>
+              <tr><td>A02</td><td><strong>Cryptographic Failures</strong></td><td>Password lưu plain text</td></tr>
+              <tr><td>A03</td><td><strong>Injection (SQL, NoSQL, OS)</strong></td><td><code>' OR 1=1 --</code></td></tr>
+              <tr><td>A04</td><td><strong>Insecure Design</strong></td><td>Business logic flaw</td></tr>
+              <tr><td>A05</td><td><strong>Security Misconfiguration</strong></td><td>Default credentials, debug mode</td></tr>
+              <tr><td>A07</td><td><strong>XSS (Cross-Site Scripting)</strong></td><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-re">Q23</span>
+        <span class="qa-q-text">Phân biệt Authentication và Authorization. Cách test?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--re)">💬 Gợi ý trả lời</div>
+          <table class="tbl">
+            <thead><tr><th></th><th>Authentication (AuthN)</th><th>Authorization (AuthZ)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Là gì?</strong></td><td>"Bạn là ai?" — xác thực danh tính</td><td>"Bạn được làm gì?" — phân quyền</td></tr>
+              <tr><td><strong>Ví dụ</strong></td><td>Đăng nhập với username/password</td><td>User thường không xem được trang Admin</td></tr>
+              <tr><td><strong>Test case</strong></td><td>Sai password, brute force, session timeout</td><td>Truy cập API với role không đủ quyền</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S10 — MOBILE ════ -->
+<div class="section" id="s10">
+  <div class="sec-head">
+    <span class="sec-tag st-re">MOBILE</span>
+    <div><h2 class="sec-title">Mobile Testing</h2>
+    <p class="sec-sub">iOS · Android · Appium · Device Farm · Network conditions</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi Mobile Testing</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-re">Q24</span>
+        <span class="qa-q-text">Mobile testing có gì khác so với web testing? Cần test thêm gì?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--re)">💬 Gợi ý trả lời</div>
+          <div class="grid-3">
+            <div class="card"><div class="card-icon">📱</div><div class="card-title" style="color:var(--re)">Device Fragmentation</div><div class="card-desc">Hàng nghìn device, OS version, screen size khác nhau cần test.</div></div>
+            <div class="card"><div class="card-icon">🌐</div><div class="card-title" style="color:var(--au)">Network Conditions</div><div class="card-desc">Test với 2G, 3G, 4G, WiFi, offline, unstable network.</div></div>
+            <div class="card"><div class="card-icon">🔋</div><div class="card-title" style="color:var(--ins)">Resources</div><div class="card-desc">Battery drain, CPU usage, memory consumption, storage.</div></div>
+            <div class="card"><div class="card-icon">🔔</div><div class="card-title" style="color:var(--sk)">Interruptions</div><div class="card-desc">Incoming call, notification, alarm trong khi dùng app.</div></div>
+            <div class="card"><div class="card-icon">🔄</div><div class="card-title" style="color:var(--ch)">Gestures</div><div class="card-desc">Swipe, pinch, double-tap, shake — touch interactions.</div></div>
+            <div class="card"><div class="card-icon">🔑</div><div class="card-title" style="color:var(--oc)">Permissions</div><div class="card-desc">Camera, location, microphone — cả allow và deny.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S11 — AGILE ════ -->
+<div class="cat-banner cb-au">
+  <div class="cb-icon">💬</div>
+  <div>
+    <div class="cb-badge">PHẦN 4</div>
+    <div class="cb-title">Behavioral & Agile</div>
+    <div class="cb-sub">Scrum · STAR Method · Soft Skills · Tình huống thực tế</div>
+  </div>
+</div>
+
+<div class="section" id="s11">
+  <div class="sec-head">
+    <span class="sec-tag st-au">AGILE & SOFT SKILLS</span>
+    <div><h2 class="sec-title">Agile & Câu hỏi Behavioral</h2>
+    <p class="sec-sub">Scrum roles · Sprint testing · Tình huống thực tế · STAR method</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Câu hỏi Agile / Scrum</div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-au">Q25</span>
+        <span class="qa-q-text">Tester làm gì trong một Sprint Agile?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--au)">💬 Gợi ý trả lời</div>
+          <div class="steps">
+            <div class="step"><div class="step-L"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-B"><h4>Sprint Planning</h4><p>Tham gia estimation, clarify AC (Acceptance Criteria), xác định test effort, đặt câu hỏi về edge case.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-B"><h4>Sprint Execution</h4><p>Viết test case, test feature khi dev done. Cộng tác với dev để fix bug nhanh. Update test status daily.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-B"><h4>Daily Standup</h4><p>Báo cáo blocker, tiến độ test. Phối hợp với dev nếu cần môi trường hoặc data.</p></div></div>
+            <div class="step"><div class="step-L"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-B"><h4>Sprint Review & Retro</h4><p>Demo kết quả test, báo cáo chất lượng sprint. Đề xuất cải tiến quy trình ở retro.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-au">Q26</span>
+        <span class="qa-q-text">Bạn làm gì khi deadline gần mà còn nhiều bug chưa fix?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--au)">💬 Gợi ý trả lời</div>
+          <p>Đây là câu hỏi behavioral điển hình. Dùng STAR method:</p>
+          <div class="rw-box rw-au">
+            <div class="rw-label">🌟 Gợi ý khung trả lời</div>
+            <div class="rw-body">
+              <strong>1. Risk Assessment:</strong> Phân loại bug theo severity/priority, tập trung vào bug ảnh hưởng luồng chính.<br><br>
+              <strong>2. Communication:</strong> Báo cáo ngay với PO/PM về tình trạng thực tế và risk nếu release.<br><br>
+              <strong>3. Đề xuất giải pháp:</strong> Propose release với known issues (document workaround), hoặc xin extend timeline.<br><br>
+              <strong>4. Prioritize testing:</strong> Test critical path trước, defer cosmetic/minor issues sang hotfix sau.
+            </div>
+          </div>
+          <div class="info i-ok"><span class="info-ico">⭐</span><div><strong>Điểm cộng:</strong> Nhấn mạnh <strong>transparency</strong> và <strong>risk-based thinking</strong> — không im lặng chịu trận, không panic.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-au">Q27</span>
+        <span class="qa-q-text">Dev không chịu nhận bug vì cho rằng đó là "expected behavior". Bạn xử lý thế nào?</span>
+        <span class="lvl lvl-mid">Middle</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--au)">💬 Gợi ý trả lời</div>
+          <p>Đây là tình huống rất phổ biến trong thực tế. Cách tiếp cận chuyên nghiệp:</p>
+          <ul>
+            <li><strong>Kiểm tra lại requirement:</strong> So sánh behavior với AC, user story, hoặc spec</li>
+            <li><strong>Cung cấp evidence:</strong> Screenshot, video, log rõ ràng</li>
+            <li><strong>Không cãi nhau:</strong> Escalate lên PO/BA để làm trọng tài về business intent</li>
+            <li><strong>Document:</strong> Nếu đồng ý là expected, document lại để tránh tái diễn</li>
+          </ul>
+          <div class="info i-tip"><span class="info-ico">💡</span><div>Tránh nói "bug của anh" hay "lỗi của em" — nói "behavior này có vẻ không match với requirement ở đây..."</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q" onclick="toggle(this)">
+        <span class="qa-q-num qn-au">Q28</span>
+        <span class="qa-q-text">Tại sao bạn muốn làm Tester? Testing có phải là nghề "boring" không?</span>
+        <span class="lvl lvl-jun">Junior</span>
+        <span class="qa-q-arr">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-a-inner">
+          <div class="ans-label" style="color:var(--au)">💬 Gợi ý trả lời</div>
+          <p>Đây là câu hỏi về động lực — hãy trả lời thật, không cần công thức cứng nhắc. Gợi ý hướng trả lời:</p>
+          <div class="rw-box rw-oc">
+            <div class="rw-label">💚 Câu trả lời tốt</div>
+            <div class="rw-body">
+              "Tôi thích tư duy phản biện — tìm ra cách ứng dụng có thể fail trước khi user gặp phải. Testing không boring với tôi vì mỗi feature là một puzzle cần giải: làm sao để break nó, tìm edge case nào dev chưa nghĩ tới. Ngoài ra, tôi thấy mình phù hợp vì tôi tỉ mỉ, thích document, và thích làm cầu nối giữa tech và business."
+            </div>
+          </div>
+          <div class="info i-warn"><span class="info-ico">⚠️</span><div>Tránh nói "Tôi không giỏi code nên chọn Tester" — đây là câu trả lời tệ nhất.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ════ S12 — CHEAT SHEET ════ -->
+<div class="section" id="s12">
+  <div class="sec-head">
+    <span class="sec-tag st-au">CHEAT SHEET</span>
+    <div><h2 class="sec-title">Cheat Sheet & Checklist phỏng vấn</h2>
+    <p class="sec-sub">Tóm tắt nhanh — ôn ngay trước khi vào phòng phỏng vấn</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title">Bảng tóm tắt nhanh</div>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4 class="h4-ins">🔵 Test Types</h4>
+        <div class="cheat-row"><span class="ck">Smoke</span><span class="cv">Build ổn không?</span></div>
+        <div class="cheat-row"><span class="ck">Sanity</span><span class="cv">Fix này OK chưa?</span></div>
+        <div class="cheat-row"><span class="ck">Regression</span><span class="cv">Cũ có còn OK?</span></div>
+        <div class="cheat-row"><span class="ck">UAT</span><span class="cv">User chấp nhận?</span></div>
+        <div class="cheat-row"><span class="ck">Exploratory</span><span class="cv">Khám phá tự do</span></div>
+      </div>
+      <div class="cheat-card">
+        <h4 class="h4-ch">🟢 Test Techniques</h4>
+        <div class="cheat-row"><span class="ck">EP</span><span class="cv">Nhóm giá trị tương đương</span></div>
+        <div class="cheat-row"><span class="ck">BVA</span><span class="cv">Giá trị biên</span></div>
+        <div class="cheat-row"><span class="ck">Decision Table</span><span class="cv">Nhiều điều kiện</span></div>
+        <div class="cheat-row"><span class="ck">State Transition</span><span class="cv">Flow trạng thái</span></div>
+        <div class="cheat-row"><span class="ck">Use Case</span><span class="cv">End-to-end flow</span></div>
+      </div>
+      <div class="cheat-card">
+        <h4 class="h4-sk">🟣 Bug Severity</h4>
+        <div class="cheat-row"><span class="ck">Critical</span><span class="cv">App crash / data loss</span></div>
+        <div class="cheat-row"><span class="ck">Major</span><span class="cv">Feature không dùng được</span></div>
+        <div class="cheat-row"><span class="ck">Minor</span><span class="cv">Feature bị giới hạn</span></div>
+        <div class="cheat-row"><span class="ck">Trivial</span><span class="cv">UI nhỏ, cosmetic</span></div>
+      </div>
+      <div class="cheat-card">
+        <h4 class="h4-au">🟡 API Status Codes</h4>
+        <div class="cheat-row"><span class="ck">200 OK</span><span class="cv">Thành công</span></div>
+        <div class="cheat-row"><span class="ck">201 Created</span><span class="cv">Tạo mới OK</span></div>
+        <div class="cheat-row"><span class="ck">400 Bad Request</span><span class="cv">Lỗi input</span></div>
+        <div class="cheat-row"><span class="ck">401 Unauthorized</span><span class="cv">Chưa auth</span></div>
+        <div class="cheat-row"><span class="ck">404 Not Found</span><span class="cv">Không tìm thấy</span></div>
+        <div class="cheat-row"><span class="ck">500 Server Error</span><span class="cv">Lỗi backend</span></div>
+      </div>
+      <div class="cheat-card">
+        <h4 class="h4-oc">🟢 Test Levels</h4>
+        <div class="cheat-row"><span class="ck">Unit</span><span class="cv">Dev tự test</span></div>
+        <div class="cheat-row"><span class="ck">Integration</span><span class="cv">Ghép module</span></div>
+        <div class="cheat-row"><span class="ck">System</span><span class="cv">Toàn bộ hệ thống</span></div>
+        <div class="cheat-row"><span class="ck">Acceptance</span><span class="cv">User chấp nhận</span></div>
+      </div>
+      <div class="cheat-card">
+        <h4 class="h4-re">🔴 OWASP Top Threats</h4>
+        <div class="cheat-row"><span class="ck">SQL Injection</span><span class="cv">A03</span></div>
+        <div class="cheat-row"><span class="ck">XSS</span><span class="cv">A03</span></div>
+        <div class="cheat-row"><span class="ck">Broken Access</span><span class="cv">A01</span></div>
+        <div class="cheat-row"><span class="ck">Crypto Failures</span><span class="cv">A02</span></div>
+        <div class="cheat-row"><span class="ck">SSRF</span><span class="cv">A10</span></div>
+      </div>
+    </div>
+
+    <div class="info i-ok" style="margin-top:22px">
+      <span class="info-ico">🚀</span>
+      <div style="font-size:13.5px">
+        <strong style="color:var(--text)">Tips cuối cùng trước khi phỏng vấn:</strong><br>
+        <span style="color:var(--muted)">
+          1. Chuẩn bị <strong>2-3 câu chuyện thực tế</strong> từ dự án cũ (bug thú vị, conflict với dev, áp lực deadline)<br>
+          2. Biết <strong>tool stack</strong> của công ty target, ôn kỹ tool đó<br>
+          3. Hỏi lại interviewer về <strong>quy trình testing của team</strong> — thể hiện bạn đang evaluate họ, không chỉ xin việc<br>
+          4. Nếu không biết câu nào, hãy nói thật và mô tả <strong>cách bạn sẽ tìm hiểu</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  <span>🧪 Tester Interview Guide · QA · Manual · Automation · API · 2026</span>
+  <span style="margin-left:auto;color:var(--faint)">Nền tảng ×2 · Quy trình ×2 · Bug ×3 · Test Case ×3 · Automation ×4 · API ×3 · Nâng cao ×3 · Agile ×4</span>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// progress bar
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  document.getElementById('pbar').style.width=(el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';
+});
+
+// active nav link
+const sections=document.querySelectorAll('.section[id]');
+const links=document.querySelectorAll('.nav-link');
+sections.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'}).observe(s));
+
+// accordion toggle
+function toggle(el){
+  const block=el.closest('.qa-block');
+  const isOpen=block.classList.contains('open');
+  // close all
+  document.querySelectorAll('.qa-block.open').forEach(b=>b.classList.remove('open'));
+  if(!isOpen) block.classList.add('open');
+}
+</script>
+</body>
+</html>
